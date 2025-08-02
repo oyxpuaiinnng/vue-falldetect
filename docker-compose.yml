@@ -1,0 +1,17 @@
+version: '3.8'
+services:
+  backend:
+    build: ./backend
+    container_name: fall-backend
+    ports:
+      - "8765:8765"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: fall-frontend
+    ports:
+      - "80:80"
+    restart: unless-stopped
+    # 如果 Nginx 和后端跨域，确保前端能访问 ws://backend:8765
+    # 在生产可用 Docker 网络 DNS：ws://fall-backend:8765

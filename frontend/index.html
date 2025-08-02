@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:;base64,=">
+    <title>跌倒检测系统</title>
+    <script src="js/vue.js"></script>
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .alert {
+            color: red;
+            font-weight: bold;
+        }
+
+        .center-screen {
+            display: flex;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+        }   
+    </style>
+</head>
+
+<body>
+
+    <div id="app">
+        <div v-if="!ready" class="center-screen">
+            <button @click="unlockAudioAndStart">点击进入</button>
+        </div>
+        <h1>跌倒监测</h1>
+        <p v-if="alertActive" :class="{ alert: alertActive }">{{ alertText }}</p>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>

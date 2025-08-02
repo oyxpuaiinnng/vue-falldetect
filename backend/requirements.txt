@@ -1,0 +1,4 @@
+websockets>=10.0
+# 或者如果用 FastAPI:
+# fastapi
+# uvicorn[standard]
